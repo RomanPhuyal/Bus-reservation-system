@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduForm · University application</title>
+    <!-- Google Font & clean CSS reset -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(145deg, #eef5fa 0%, #dbe9f2 100%);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            margin: 0;
+        }
+        
+        .form-card {
+            max-width: 880px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            background: #ffffff;
+            border-radius: 2.5rem;
+            box-shadow: 0 30px 60px -10px rgba(0, 30, 50, 0.3), 0 18px 36px -18px rgba(0, 45, 70, 0.2);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.2s ease;
+        }
+        /* header with university identity */
+        
+        .form-header {
+            background: #0b2b44;
+            /* deep navy – academic feel */
+            background: linear-gradient(105deg, #0a2a3f 0%, #1a4b6d 100%);
+            padding: 2.2rem 2.5rem 1.8rem 2.5rem;
+            color: white;
+        }
+        
+        .form-header h1 {
+            font-weight: 600;
+            font-size: 2.2rem;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .form-header h1 span {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.2rem 1rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            margin-left: 0.75rem;
+        }
+        
+        .header-sub {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.75rem;
+            font-size: 1rem;
+            color: #c9e1f0;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 1rem;
+        }
+        
+        .header-sub .university-name {
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .header-sub i {
+            font-style: normal;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        /* main form area */
+        
+        .form-body {
+            padding: 2.5rem 2.5rem 2.2rem 2.5rem;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            flex: 1 1 calc(50% - 0.75rem);
+            min-width: 200px;
+        }
+        
+        .form-group.full-width {
+            flex: 1 1 100%;
+        }
+        
+        label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #1e3b5c;
+            display: block;
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.02em;
+        }
+        
+        label i {
+            color: #b22234;
+            /* a subtle classic red for asterisk */
+            font-style: normal;
+            margin-left: 0.2rem;
+        }
+        
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.85rem 1.2rem;
+            background-color: #f8fcff;
+            border: 1.5px solid #e0e9f2;
+            border-radius: 20px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: #0b2f44;
+            transition: 0.2s;
+            outline: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #1f6e9c;
+            background-color: #ffffff;
+            box-shadow: 0 6px 14px rgba(24, 80, 120, 0.15);
+        }
+        
+        select {
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%231f6e9c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 1.2rem center;
+            background-size: 1.2rem;
+        }
+        
+        .inline-hint {
+            font-size: 0.8rem;
+            color: #5f7d9c;
+            margin-top: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .program-selection {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: #f0f7fd;
+            padding: 1.3rem 1.8rem;
+            border-radius: 28px;
+            margin: 0.5rem 0 1rem 0;
+            border: 1px solid #d7e6f5;
+        }
+        
+        .radio-group {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            padding: 0.4rem 1.2rem 0.4rem 0.8rem;
+            border-radius: 36px;
+            border: 1px solid #bfd9f0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+        
+        .radio-option input[type="radio"] {
+            width: auto;
+            margin-right: 0.2rem;
+            accent-color: #1f6e9c;
+            transform: scale(1.1);
+        }
+        
+        .radio-option label {
+            display: inline-block;
+            margin-bottom: 0;
+            font-weight: 500;
+            color: #0b2f44;
+        }
+        /* terms & submit */
+        
+        .terms-group {
+            margin: 2rem 0 2rem 0;
+        }
+        
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: #f5fafd;
+            padding: 1rem 1.5rem;
+            border-radius: 40px;
+            border: 1px solid #cce3f2;
+        }
+        
+        .checkbox-wrapper input {
+            width: 1.25rem;
+            height: 1.25rem;
+            accent-color: #1f6e9c;
+            margin: 0;
+            flex-shrink: 0;
+        }
+        
+        .checkbox-wrapper label {
+            margin: 0;
+            font-weight: 500;
+            color: #1b3b54;
+            font-size: 0.95rem;
+        }
+        
+        .checkbox-wrapper a {
+            color: #125a87;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dotted #7aa9cc;
+        }
+        
+        .checkbox-wrapper a:hover {
+            color: #0a334b;
+            border-bottom: 2px solid #0a334b;
+        }
+        
+        .btn-submit {
+            background: #0b2b44;
+            background: linear-gradient(115deg, #133d5e, #1e5780);
+            border: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+            letter-spacing: 0.3px;
+            padding: 1.3rem 1.8rem;
+            border-radius: 50px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 12px 24px -12px #0a2e48;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .btn-submit:hover {
+            background: #1b4f73;
+            background: linear-gradient(115deg, #1c4f74, #266d9c);
+            transform: scale(1.01);
+            box-shadow: 0 20px 30px -12px #083754;
+        }
+        
+        .btn-submit:active {
+            transform: scale(0.99);
+        }
+        
+        .footer-note {
+            text-align: center;
+            margin-top: 1.8rem;
+            font-size: 0.9rem;
+            color: #3d6381;
+            border-top: 1px dashed #c1d9ec;
+            padding-top: 1.4rem;
+        }
+        
+        .footer-note strong {
+            color: #0b334b;
+            font-weight: 600;
+        }
+        /* small tweaks for responsiveness */
+        
+        @media (max-width: 600px) {
+            .form-header h1 {
+                font-size: 1.8rem;
+                flex-wrap: wrap;
+            }
+            .form-body {
+                padding: 1.8rem;
+            }
+            .program-selection {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .radio-group {
+                justify-content: flex-start;
+            }
+            .form-row {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .form-group {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-card">
+        <div class="form-header">
+            <h1>
+                🎓 Application form
+                <span>2025 intake</span>
+            </h1>
+            <div class="header-sub">
+                <div class="university-name">🏛️ Purbanchal University· Est. 1993</div>
+                <i>📋  undergraduate & graduate programs</i>
+            </div>
+        </div>
+
+        <div class="form-body">
+            <!-- main form – method post (demo page, no actual submit) -->
+            <form onsubmit="event.preventDefault(); alert('✅ Thank you! Your university application has been sent (demo).');">
+                <!-- row: full name + birth -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full legal name <i>*</i></label>
+                        <input type="text" placeholder="Name" required>
+                        <div class="inline-hint">ⓘ as shown on passport/ID</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Date of birth <i>*</i></label>
+                        <input type="date" required value="2004-01-01">
+                    </div>
+                </div>
+
+                <!-- email + phone -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email address <i>*</i></label>
+                        <input type="email" placeholder="roman@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone (with country code)</label>
+                        <input type="tel" placeholder="+977 ********">
+                    </div>
+                </div>
+
+                <!-- address (full width) -->
+                <div class="form-group full-width" style="margin-bottom: 1.5rem;">
+                    <label>Current address</label>
+                    <input type="text" placeholder="Street, city, postal code">
+                </div>
+
+                <!-- program of interest with nice radio selector -->
+                <label style="margin-bottom: 0.6rem;">🎯 Preferred program <i>*</i></label>
+                <div class="program-selection">
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="prog1" name="program" value="cs" checked>
+                            <label for="prog1">Computer Science (BSc)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="prog2" name="program" value="business">
+                            <label for="prog2">Business Admin (BBA)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="prog3" name="program" value="eng">
+                            <label for="prog3">Engineering (MEng)</label>
+                        </div>
+                        <di class="radio radio-option">
+                            <input type="radio" id="prog4" name="program" value="AI">
+                            <label for="prog3">BTECH in AI (Btech in AI)</label>
+                        </di>
+                         </div>
+                        <di class="radio radio-option">
+                            <input type="radio" id="prog5" name="program" value="medical">
+                            <label for="prog3">MBBS (medi)</label>
+                        </di>
+                    </div>
+                    <div style="color:#1d4b70; font-size:0.9rem; display: flex; align-items: center;">
+                        ⚡ + 6 more majors
+                    </div>
+                </div>
+
+                <!-- academic information row -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Previous institution</label>
+                        <input type="text" placeholder="High school / college name">
+                    </div>
+                    <div class="form-group">
+                        <label>Graduation year</label>
+                        <select>
+                            <option>2025 (expected)</option>
+                            <option>2024</option>
+                            <option>2023</option>
+                            <option>2022</option>
+                            <option>2021 or earlier</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- subject dropdown + extra -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Intended major / department <i>*</i></label>
+                        <select required>
+                            <option value="" disabled selected>– select –</option>
+                            <option>Computer Science & AI</option>
+                            <option>Mechanical Engineering</option>
+                            <option>Economics & Finance</option>
+                            <option>Biochemistry</option>
+                            <option>Law & Society</option>
+                            <option>Fine Arts</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred study mode</label>
+                        <select>
+                            <option>Full-time (on campus)</option>
+                            <option>Part-time (evening)</option>
+                            <option>Distance learning</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- personal statement (full) -->
+                <div class="form-group full-width" style="margin-bottom: 1rem;">
+                    <label>Personal statement / motivation <i>(optional but recommended)</i></label>
+                    <textarea placeholder="Tell us why you want to join Oakhaven, your academic interests, future goals..."></textarea>
+                    <div class="inline-hint">max. 2000 characters</div>
+                </div>
+
+                <!-- terms and conditions (checkbox) -->
+                <div class="terms-group">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="termsCheck" required>
+                        <label for="termsCheck">
+                            I confirm that the information provided is accurate and I accept the 
+                            <a href="#" onclick="return false;">admission terms</a> and 
+                            <a href="#" onclick="return false;">data policy</a>. <i>*</i>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- submit button with icon -->
+                <button type="submit" class="btn-submit">
+                    ✉️  Submit application
+                </button>
+
+                <div class="footer-note">
+                    <strong>⏱️ priority deadline: 31 May 2025</strong> · questions? <a href="#" onclick="return false;" style="color:#1f6e9c;">admissions@oakhaven.edu</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- subtle note: just a demo form, no data is sent -->
+</body>
+
+</html>
